@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi Disease Prediction System</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+    overflow: hidden;
+}
+
+/* background animation */
+
+body::before{
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: float 6s infinite alternate;
+}
+
+body::after{
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -80px;
+    right: -80px;
+    animation: float 8s infinite alternate;
+}
+
+@keyframes float{
+    from{
+        transform: translateY(0px);
+    }
+    to{
+        transform: translateY(40px);
+    }
+}
+
+/* main card */
+
+.container{
+    position: relative;
+    width: 700px;
+    padding: 50px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    text-align: center;
+    z-index: 2;
+}
+
+h1{
+    color: white;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+h2{
+    color: #dbeafe;
+    margin-bottom: 35px;
+    font-weight: normal;
+}
+
+/* cards */
+
+.cards{
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.card{
+    width: 180px;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.18);
+    color: white;
+    text-decoration: none;
+    transition: 0.4s ease;
+    cursor: pointer;
+}
+
+.card:hover{
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.28);
+    box-shadow: 0px 0px 20px rgba(255,255,255,0.3);
+}
+
+.icon{
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.title{
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* footer */
+
+.footer{
+    margin-top: 30px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🩺 Multi Disease Prediction System</h1>
+    <h2>AI Powered Healthcare Prediction Platform</h2>
+
+    <div class="cards">
+
+        <a href="/heart" class="card">
+            <div class="icon">❤️</div>
+            <div class="title">Heart Disease</div>
+        </a>
+
+        <a href="/diabetes" class="card">
+            <div class="icon">🩸</div>
+            <div class="title">Diabetes</div>
+        </a>
+
+        <a href="/cancer" class="card">
+            <div class="icon">🎗️</div>
+            <div class="title">Breast Cancer</div>
+        </a>
+
+    </div>
+
+    <div class="footer">
+        Machine Learning • Flask • AI Healthcare
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breast Cancer Prediction</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #312e81, #7c3aed);
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+/* animated background */
+
+body::before{
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: float 5s infinite alternate;
+}
+
+body::after{
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -80px;
+    right: -80px;
+    animation: float 7s infinite alternate;
+}
+
+@keyframes float{
+    from{transform: translateY(0px);}
+    to{transform: translateY(35px);}
+}
+
+/* card */
+
+.container{
+    position: relative;
+    max-width: 850px;
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+h1{
+    text-align: center;
+    color: white;
+    margin-bottom: 35px;
+    font-size: 40px;
+}
+
+/* form */
+
+.form-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+input{
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus{
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+/* button */
+
+.btn-area{
+    text-align: center;
+}
+
+button{
+    margin-top: 30px;
+    padding: 14px 45px;
+    border: none;
+    background: #ec4899;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+    background: #db2777;
+}
+
+/* result */
+
+.result{
+    margin-top: 25px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+/* back */
+
+.back{
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back a{
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.back a:hover{
+    color: #f9a8d4;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎗️ Breast Cancer Prediction</h1>
+
+<form method="POST">
+
+<div class="form-grid">
+
+<input type="number" step="any" name="radius_mean" placeholder="Mean Radius" required>
+
+<input type="number" step="any" name="texture_mean" placeholder="Mean Texture" required>
+
+<input type="number" step="any" name="perimeter_mean" placeholder="Mean Perimeter" required>
+
+<input type="number" step="any" name="area_mean" placeholder="Mean Area" required>
+
+<input type="number" step="any" name="smoothness_mean" placeholder="Mean Smoothness" required>
+
+<input type="number" step="any" name="compactness_mean" placeholder="Mean Compactness" required>
+
+<input type="number" step="any" name="concavity_mean" placeholder="Mean Concavity" required>
+
+<input type="number" step="any" name="symmetry_mean" placeholder="Mean Symmetry" required>
+
+</div>
+
+<div class="btn-area">
+<button type="submit">Predict</button>
+</div>
+
+</form>
+
+<div class="result">
+{{ result }}
+</div>
+
+<div class="back">
+<br>
+<a href="/">⬅ Back Home</a>
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diabetes Prediction</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f172a, #1e40af, #2563eb);
+    padding: 30px;
+    overflow-x: hidden;
+}
+
+/* animated background */
+
+body::before{
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -100px;
+    left: -100px;
+    animation: float 5s infinite alternate;
+}
+
+body::after{
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -80px;
+    right: -80px;
+    animation: float 7s infinite alternate;
+}
+
+@keyframes float{
+    from{transform: translateY(0px);}
+    to{transform: translateY(30px);}
+}
+
+/* main card */
+
+.container{
+    position: relative;
+    width: 850px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    z-index: 2;
+}
+
+h1{
+    text-align: center;
+    color: white;
+    margin-bottom: 35px;
+    font-size: 40px;
+}
+
+/* form */
+
+.form-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+input{
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus{
+    transform: scale(1.03);
+    box-shadow: 0 0 10px rgba(255,255,255,0.4);
+}
+
+/* button */
+
+.btn-area{
+    text-align: center;
+}
+
+button{
+    margin-top: 30px;
+    padding: 14px 45px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+button:hover{
+    transform: scale(1.05);
+    background: #1d4ed8;
+}
+
+/* result */
+
+.result{
+    margin-top: 25px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #22c55e;
+}
+
+/* back */
+
+.back{
+    text-align: center;
+    margin-top: 25px;
+}
+
+.back a{
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.back a:hover{
+    color: #93c5fd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🩸 Diabetes Prediction</h1>
+
+<form method="POST">
+
+<div class="form-grid">
+
+<input type="number" name="Pregnancies" placeholder="Pregnancies" required>
+
+<input type="number" name="Glucose" placeholder="Glucose Level" required>
+
+<input type="number" name="BloodPressure" placeholder="Blood Pressure" required>
+
+<input type="number" name="SkinThickness" placeholder="Skin Thickness" required>
+
+<input type="number" name="Insulin" placeholder="Insulin" required>
+
+<input type="number" step="0.1" name="BMI" placeholder="BMI" required>
+
+<input type="number" step="0.01" name="DiabetesPedigreeFunction" placeholder="Pedigree Function" required>
+
+<input type="number" name="Age" placeholder="Age" required>
+
+</div>
+
+<div class="btn-area">
+<button type="submit">Predict</button>
+</div>
+
+</form>
+
+<div class="result">
+{{ result }}
+</div>
+
+<div class="back">
+<br>
+<a href="/">⬅ Back Home</a>
+</div>
+
+</div>
+
+</body>
+</html>
